@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KM Shop</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<div class="logo">🛍️ KM SHOP</div>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Products</a>
+<a href="#">About</a>
+<a href="#">Contact</a>
+<a href="#">🛒 Cart</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>সব ধরনের পণ্য এক জায়গায়</h1>
+<p>Best Quality • Best Price • Fast Delivery</p>
+<button>Shop Now</button>
+</section>
+
+<h2 class="title">Featured Products</h2>
+
+<section class="products">
+
+<div class="card">
+<img src="https://via.placeholder.com/250x220" alt="">
+<h3>Wireless Headphone</h3>
+<p>৳ 2,500</p>
+<button>Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/250x220" alt="">
+<h3>Smart Watch</h3>
+<p>৳ 3,800</p>
+<button>Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/250x220" alt="">
+<h3>Gaming Mouse</h3>
+<p>৳ 1,200</p>
+<button>Add to Cart</button>
+</div>
+
+</section>
+
+<footer>
+
+<p>📞 WhatsApp: 01615056781</p>
+
+<p>© 2026 KM Shop | All Rights Reserved</p>
+
+</footer>
+
+</body>
+</html>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f5f5f5;
+}
+
+header{
+background:#0d6efd;
+padding:15px 50px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:white;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+}
+
+.hero{
+height:350px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(#0d6efd,#222);
+color:white;
+text-align:center;
+}
+
+.hero h1{
+font-size:45px;
+margin-bottom:10px;
+}
+
+.hero p{
+margin-bottom:20px;
+}
+
+.hero button{
+padding:12px 30px;
+background:#ff9800;
+border:none;
+color:white;
+font-size:18px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.title{
+text-align:center;
+margin:40px 0;
+}
+
+.products{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+padding:20px;
+}
+
+.card{
+background:white;
+width:250px;
+padding:15px;
+border-radius:10px;
+box-shadow:0 5px 10px rgba(0,0,0,.2);
+text-align:center;
+}
+
+.card img{
+width:100%;
+border-radius:8px;
+}
+
+.card h3{
+margin:10px 0;
+}
+
+.card button{
+background:#0d6efd;
+color:white;
+padding:10px 20px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+footer{
+background:#222;
+color:white;
+padding:20px;
+text-align:center;
+margin-top:40px;
+}
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products - KM Shop</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<h1>🛍️ KM Shop</h1>
+
+<input type="text" id="search" placeholder="প্রোডাক্ট খুঁজুন..." onkeyup="searchProducts()">
+
+</header>
+
+<div class="products" id="productList">
+
+<div class="card">
+<img src="https://via.placeholder.com/200">
+<h3>iPhone 15</h3>
+<p>৳95,000</p>
+<button onclick="addCart('iPhone 15')">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/200">
+<h3>Gaming Headphone</h3>
+<p>৳2,500</p>
+<button onclick="addCart('Gaming Headphone')">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/200">
+<h3>Smart Watch</h3>
+<p>৳3,800</p>
+<button onclick="addCart('Smart Watch')">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/200">
+<h3>Nike Shoes</h3>
+<p>৳4,500</p>
+<button onclick="addCart('Nike Shoes')">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/200">
+<h3>T-Shirt</h3>
+<p>৳850</p>
+<button onclick="addCart('T-Shirt')">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/200">
+<h3>Bluetooth Speaker</h3>
+<p>৳1,950</p>
+<button onclick="addCart('Bluetooth Speaker')">Add to Cart</button>
+</div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
+function searchProducts(){
+
+let input=document.getElementById("search").value.toLowerCase();
+
+let cards=document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+
+let title=card.querySelector("h3").innerText.toLowerCase();
+
+if(title.includes(input)){
+card.style.display="block";
+}else{
+card.style.display="none";
+}
+
+});
+
+}
+
+function addCart(product){
+
+alert(product + " কার্টে যোগ করা হয়েছে!");
+
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Cart - KM Shop</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<h1>🛒 KM Shop Cart</h1>
+</header>
+
+<div class="cart-container">
+<h2>Shopping Cart</h2>
+
+<ul id="cartItems"></ul>
+
+<h3>Total: <span id="total">৳0</span></h3>
+
+<button onclick="clearCart()">Clear Cart</button>
+</div>
+
+<script src="cart.js"></script>
+
+</body>
+</html>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addCart(name, price){
+
+cart.push({
+name:name,
+price:price
+});
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+alert("Product Added Successfully!");
+
+}
+
+function loadCart(){
+
+let list=document.getElementById("cartItems");
+
+let total=0;
+
+list.innerHTML="";
+
+cart.forEach((item,index)=>{
+
+total+=item.price;
+
+list.innerHTML+=&lt;li&gt; ${item.name} - ৳${item.price} &lt;button onclick="removeItem(${index})"&gt;❌&lt;/button&gt; &lt;/li&gt;;
+
+});
+
+document.getElementById("total").innerHTML="৳"+total;
+
+}
+
+function removeItem(index){
+
+cart.splice(index,1);
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+loadCart();
+
+}
+
+function clearCart(){
+
+cart=[];
+
+localStorage.removeItem("cart");
+
+loadCart();
+
+}
+
+loadCart();
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - KM Shop</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="form-box">
+<h2>🔐 Login</h2>
+
+<input type="email" id="email" placeholder="Email">
+
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p>নতুন ইউজার?
+<a href="register.html">Register</a>
+</p>
+
+</div>
+
+<script src="auth.js"></script>
+
+</body>
+</html>
+function register(){
+
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+
+let user={
+name,
+email,
+password
+};
+
+localStorage.setItem("user",JSON.stringify(user));
+
+alert("Registration Successful!");
+
+window.location="login.html";
+
+}
+
+function login(){
+
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+
+let user=JSON.parse(localStorage.getItem("user"));
+
+if(user && email===user.email && password===user.password){
+
+alert("Welcome "+user.name);
+
+window.location="index.html";
+
+}else{
+
+alert("Email অথবা Password ভুল!");
+
+}
+
+}
+.form-box{
+width:350px;
+margin:80px auto;
+padding:30px;
+background:#fff;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.form-box h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+.form-box input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:6px;
+}
+
+.form-box button{
+width:100%;
+padding:12px;
+background:#0d6efd;
+color:#fff;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+}
+
+.form-box p{
+text-align:center;
+margin-top:15px;
+}
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - KM Shop</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<h1>KM Shop</h1>
+</header>
+
+<div class="container">
+
+<h2>আমাদের সম্পর্কে</h2>
+
+<p>
+KM Shop একটি অনলাইন শপ যেখানে আপনি মোবাইল, ল্যাপটপ, ফ্যাশন, জুতা, কসমেটিকস এবং আরও অনেক ধরনের পণ্য কিনতে পারবেন।
+</p>
+
+</div>
+
+<footer>
+© 2026 KM Shop
+</footer>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - KM Shop</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<h1>Contact Us</h1>
+</header>
+
+<div class="form-box">
+
+<input type="text" placeholder="আপনার নাম">
+
+<input type="email" placeholder="আপনার ইমেইল">
+
+<textarea placeholder="আপনার বার্তা"></textarea>
+
+<button>Send</button>
+
+</div>
+
+<a class="whatsapp"
+href="https://wa.me/8801615056781"
+target="_blank">
+
+💬 WhatsApp
+
+</a>
+
+</body>
+</html>
+textarea{
+width:100%;
+height:120px;
+padding:10px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:6px;
+}
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+padding:15px 20px;
+border-radius:50px;
+text-decoration:none;
+font-weight:bold;
+box-shadow:0 5px 10px rgba(0,0,0,.3);
+}
+
+.container{
+width:90%;
+max-width:1000px;
+margin:auto;
+padding:30px;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details - KM Shop</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<h1>KM Shop</h1>
+</header>
+
+<div class="product-details">
+
+<img src="https://via.placeholder.com/400x400" alt="Product">
+
+<div class="details">
+
+<h2>Wireless Headphone</h2>
+
+<h3>৳2,500</h3>
+
+<p>
+High quality wireless headphone with deep bass and long battery life.
+</p>
+
+<div class="qty">
+
+<button onclick="minus()">-</button>
+
+<span id="qty">1</span>
+
+<button onclick="plus()">+</button>
+
+</div>
+
+<br>
+
+<button onclick="addWishlist()">❤️ Wishlist</button>
+
+<button onclick="addCart('Wireless Headphone',2500)">
+🛒 Add to Cart
+</button>
+
+</div>
+
+</div>
+
+<script src="product.js"></script>
+
+</body>
+</html>
+let quantity = 1;
+
+function plus() {
+quantity++;
+document.getElementById("qty").innerText = quantity;
+}
+
+function minus() {
+if(quantity > 1){
+quantity--;
+document.getElementById("qty").innerText = quantity;
+}
+}
+
+function addWishlist(){
+
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+wishlist.push("Wireless Headphone");
+
+localStorage.setItem("wishlist",JSON.stringify(wishlist));
+
+alert("Wishlist এ যোগ করা হয়েছে!");
+
+}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Wishlist</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>❤️ My Wishlist</h1>
+
+<ul id="list"></ul>
+
+<script>
+
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+let ul = document.getElementById("list");
+
+wishlist.forEach(item=>{
+
+ul.innerHTML += "<li>"+item+"</li>";
+
+});
+
+</script>
+
+</body>
+</html>
+.product-details{
+display:flex;
+flex-wrap:wrap;
+gap:30px;
+padding:40px;
+justify-content:center;
+}
+
+.product-details img{
+width:350px;
+border-radius:10px;
+}
+
+.details{
+max-width:400px;
+}
+
+.qty{
+display:flex;
+align-items:center;
+gap:15px;
+margin:20px 0;
+}
+
+.qty button{
+padding:8px 15px;
+font-size:18px;
+}
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - KM Shop</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<h1>🛒 Checkout</h1>
+</header>
+
+<div class="form-box">
+
+<input type="text" placeholder="আপনার নাম" required>
+
+<input type="text" placeholder="মোবাইল নম্বর" required>
+
+<input type="text" placeholder="সম্পূর্ণ ঠিকানা" required>
+
+<select>
+<option>Cash On Delivery</option>
+<option>bKash</option>
+<option>Nagad</option>
+</select>
+
+<button onclick="placeOrder()">Order Confirm</button>
+
+</div>
+
+<script src="checkout.js"></script>
+
+</body>
+</html>
+function placeOrder(){
+
+alert("🎉 আপনার অর্ডার সফলভাবে গ্রহণ করা হয়েছে!");
+
+localStorage.removeItem("cart");
+
+window.location.href="index.html";
+
+}
+select{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:6px;
+font-size:16px;
+}
+
+.success{
+background:#28a745;
+color:#fff;
+padding:15px;
+border-radius:8px;
+text-align:center;
+margin-top:20px;
+}
+<div class="banner">
+🎉 Mega Sale! সব প্রোডাক্টে ৩০% পর্যন্ত ছাড়
+</div>
+
+<div class="slider">
+<img id="slide" src="images/banner1.jpg" alt="Banner">
+</div>
+.banner{
+background:#ff5722;
+color:white;
+text-align:center;
+padding:12px;
+font-size:18px;
+font-weight:bold;
+}
+
+.slider img{
+width:100%;
+height:350px;
+object-fit:cover;
+}
+
+.review-section{
+padding:40px;
+background:#f8f8f8;
+text-align:center;
+}
+
+.review{
+background:white;
+padding:20px;
+margin:15px auto;
+max-width:500px;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,.15);
+}
+
+.dark-mode{
+background:#121212;
+color:white;
+}
+
+.dark-btn{
+position:fixed;
+top:20px;
+right:20px;
+padding:10px 15px;
+background:#222;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+// Image Slider
+
+let images=[
+"images/banner1.jpg",
+"images/banner2.jpg",
+"images/banner3.jpg"
+];
+
+let i=0;
+
+setInterval(()=>{
+
+i++;
+
+if(i>=images.length){
+i=0;
+}
+
+document.getElementById("slide").src=images[i];
+
+},3000);
+
+// Dark Mode
+
+function darkMode(){
+
+document.body.classList.toggle("dark-mode");
+
+}
+<button class="dark-btn" onclick="darkMode()">
+🌙 Dark Mode
+</button>
+
+<section class="review-section">
+
+<h2>Customer Reviews</h2>
+
+<div class="review">
+⭐⭐⭐⭐⭐
+<p>অনেক ভালো সার্ভিস।</p>
+</div>
+
+<div class="review">
+⭐⭐⭐⭐⭐
+<p>দ্রুত ডেলিভারি এবং ভালো প্রোডাক্ট।</p>
+</div>
+
+</section>
+https://picsum.photos/1200/400px
+https://picsum.photos/300/300?random=1200
+https://picsum.photos/300/300?random=2
+https://picsum.photos/300/300?random=3
+https://picsum.photos/300/300?random=4
+https://picsum.photos/300/300?random=5
+https://picsum.photos/300/300?random=6px
+https://picsum.photos/300/300?random=ff5722
+
